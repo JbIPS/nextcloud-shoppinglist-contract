@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "add-items-request.schema.json",
+  "title": "Add items: request body",
+  "description": "The JSON body of POST {endpoints.addItems}.",
+  "type": "object",
+  "required": ["items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": ["raw"],
+      "properties": {
+        "raw": {
+          "description": "The line as the user sees it, unparsed; the item name when name is missing or blank. Required even when parsed fields are sent.",
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "name": { "type": ["string", "null"] },
+        "quantity": { "type": ["number", "null"], "minimum": 0 },
+        "unit": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] },
+        "source": {
+          "description": "Where the item comes from. Caller-supplied, never trusted by the provider.",
+          "type": ["object", "null"],
+          "properties": {
+            "app": { "type": ["string", "null"] },
+            "id": { "type": ["string", "null"] },
+            "label": { "type": ["string", "null"] },
+            "url": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

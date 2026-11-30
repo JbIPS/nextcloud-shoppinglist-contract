@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capability.schema.json",
+  "title": "Shopping-list capability block",
+  "description": "The part of a provider's capabilities that advertises it. Core merges every app's capabilities, so the block is keyed by the provider's app id.",
+  "type": "object",
+  "required": ["shoppinglist"],
+  "properties": {
+    "shoppinglist": {
+      "type": "object",
+      "required": ["providers"],
+      "properties": {
+        "providers": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z0-9_]+$" },
+          "additionalProperties": { "$ref": "#/$defs/provider" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "provider": {
+      "type": "object",
+      "required": ["version", "name", "endpoints"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "endpoints": {
+          "type": "object",
+          "required": ["lists", "addItems"],
+          "properties": {
+            "lists": { "type": "string", "pattern": "^/ocs/v2\\.php/" },
+            "addItems": { "type": "string", "pattern": "^/ocs/v2\\.php/.*\\{listId\\}" }
+          }
+        }
+      }
+    }
+  }
+}

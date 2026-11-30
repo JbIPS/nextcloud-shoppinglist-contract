@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "raw": "200 g de farine",
+      "name": "farine",
+      "quantity": 200,
+      "unit": "g",
+      "note": null,
+      "source": { "app": "cookbook", "id": "42", "label": "Crêpes", "url": "/apps/cookbook/#/recipe/42" }
+    },
+    {
+      "raw": "3 œufs",
+      "source": { "app": "cookbook", "id": "42", "label": "Crêpes" }
+    }
+  ]
+}

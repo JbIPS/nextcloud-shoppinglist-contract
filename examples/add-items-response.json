@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "id": "654", "merged": true },
+    { "id": "987", "merged": false }
+  ],
+  "count": 2
+}

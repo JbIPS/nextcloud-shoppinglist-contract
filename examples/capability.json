@@ -1,0 +1,14 @@
+{
+  "shoppinglist": {
+    "providers": {
+      "pantry": {
+        "version": 1,
+        "name": "Pantry",
+        "endpoints": {
+          "lists": "/ocs/v2.php/apps/pantry/api/shoppinglist/v1/lists",
+          "addItems": "/ocs/v2.php/apps/pantry/api/shoppinglist/v1/lists/{listId}/items"
+        }
+      }
+    }
+  }
+}
